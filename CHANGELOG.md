@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.1] - 2026-11-24
+
+### Self-Healing Filter Aliasing & Navigation State Reset
+- **Fixed**:
+  - **Dynamic Model Switch State Leak**: Reset `this.filter = {}` and `this.exclude = {}` in `AdminerEdit.loadModel()` when switching models via the model selector or navigation links. This prevents previous model filter criteria (e.g. `store_id`) from leaking into subsequent models.
+  - **Custom Primary Key / Foreign Key Lookup Aliasing**: Added model-agnostic PK aliasing in `dbadmin.getData()`:
+    - Automatically maps `<model_name_lower>_id` and `id` to `pk` when the physical model uses a non-standard primary key field (e.g., `OneToOneField(..., primary_key=True)` or custom PK).
+    - Supports lookup prefixes (e.g., `<model_name_lower>_id__in` -> `pk__in`).
+  - **Defensive Query Evaluation**: Wrapped query filter construction in safe evaluation to gracefully catch unresolvable `FieldError` exceptions, log a warning, and drop invalid filter parameters rather than crashing with an HTTP 500 error.
+
+---
+
 ## [2.1.0] - 2026-11-18
 
 ### Declarative Options API, Read-Only Protection & Dynamic Autocomplete

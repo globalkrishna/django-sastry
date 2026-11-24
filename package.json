@@ -1,6 +1,6 @@
 {
   "name": "django-sastry",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Frontend TypeScript sources for django-sastry",
   "scripts": {
     "build": "tsc",

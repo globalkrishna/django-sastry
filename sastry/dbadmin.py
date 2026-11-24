@@ -510,6 +510,16 @@ def getData(app, mdl, req, request=None):
     fltr = tenant_manager.scope_query_filter(request, m, fltr)
 
     def get_filter_q(k, v):
+        # Model-agnostic PK aliasing: if field doesn't exist on model, check if it's an alias for the primary key
+        # (e.g. 'store_id' or 'id' on models where the PK field is named differently, like 'name_id' or custom pk)
+        model_name_lower = m.__name__.lower()
+        if k in ("id", f"{model_name_lower}_id") and not any(f.name == k for f in m._meta.fields):
+            k = "pk"
+        elif k.startswith(f"{model_name_lower}_id__") and not any(f.name == f"{model_name_lower}_id" for f in m._meta.fields):
+            k = "pk__" + k[len(model_name_lower) + 5:]
+        elif k.startswith("id__") and not any(f.name == "id" for f in m._meta.fields):
+            k = "pk__" + k[4:]
+
         if v == "":
             clean_name = k.split("__")[0]
             if clean_name.endswith("_id"):
@@ -521,24 +531,30 @@ def getData(app, mdl, req, request=None):
             except Exception:
                 return Q()
 
-        if not k.endswith('__isnull'):
-            return Q(**{k: v})
-        field_name = k[:-8]
+        if k.endswith('__isnull'):
+            field_name = k[:-8]
+            try:
+                curr_model = m
+                field = None
+                for part in field_name.split('__'):
+                    field = curr_model._meta.get_field(part)
+                    if field.is_relation and hasattr(field, 'related_model') and field.related_model:
+                        curr_model = field.related_model
+                if field and field.get_internal_type() in ('CharField', 'TextField'):
+                    if v is True:
+                        return Q(**{k: True}) | Q(**{field_name: ''})
+                    else:
+                        return Q(**{k: False}) & ~Q(**{field_name: ''})
+            except Exception:
+                pass
+
         try:
-            curr_model = m
-            field = None
-            for part in field_name.split('__'):
-                field = curr_model._meta.get_field(part)
-                if field.is_relation and hasattr(field, 'related_model') and field.related_model:
-                    curr_model = field.related_model
-            if field and field.get_internal_type() in ('CharField', 'TextField'):
-                if v is True:
-                    return Q(**{k: True}) | Q(**{field_name: ''})
-                else:
-                    return Q(**{k: False}) & ~Q(**{field_name: ''})
-        except Exception:
-            pass
-        return Q(**{k: v})
+            test_q = Q(**{k: v})
+            m.objects.filter(test_q)
+            return test_q
+        except Exception as e:
+            logger.warning(f"[Sastry] Dropped unresolvable filter '{k}' for model '{app}.{mdl}': {e}")
+            return Q()
 
     fq = None
     if "FilterOR" in req:

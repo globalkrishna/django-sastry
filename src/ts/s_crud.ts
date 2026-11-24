@@ -1320,6 +1320,8 @@ export class AdminerEdit extends db_crud {
             app_mdl = e.target.getAttribute('href');
         }
         if (!app_mdl || app_mdl.endsWith('_')) return;
+        this.filter = {};
+        this.exclude = {};
         this.href = (window.location.pathname.startsWith('/sastry/') ? '/sastry/' : '/index/') + app_mdl.replace('_', '/') + '/';
         const contentD = document.getElementById('content_d');
         if (contentD) contentD.innerHTML = this.spinner;

@@ -1334,6 +1334,8 @@ export class AdminerEdit extends db_crud {
         }
         if (!app_mdl || app_mdl.endsWith('_'))
             return;
+        this.filter = {};
+        this.exclude = {};
         this.href = (window.location.pathname.startsWith('/sastry/') ? '/sastry/' : '/index/') + app_mdl.replace('_', '/') + '/';
         const contentD = document.getElementById('content_d');
         if (contentD)
