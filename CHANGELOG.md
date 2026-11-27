@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.2] - 2026-11-27
+
+### Independent Multi-Field Exclusion Filtering
+- **Fixed**:
+  - **Multi-Key `exclude` Query Bug (`sastry/dbadmin.py`)**: Chained `ml.exclude(**{k: v})` per key in `mdlData()` instead of passing `ml.exclude(**excl)` in a single call. Previously, passing multiple keys (e.g. `{"status": 46, "order_type": "BESPOKE"}`) compiled to `NOT (field1 = val1 AND field2 = val2)`, only excluding rows matching all conditions simultaneously instead of excluding each condition independently.
+
+---
+
 ## [2.1.1] - 2026-11-24
 
 ### Self-Healing Filter Aliasing & Navigation State Reset

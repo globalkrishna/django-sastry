@@ -580,7 +580,8 @@ def getData(app, mdl, req, request=None):
         except Exception:
             pass
     if excl:
-        ml = ml.exclude(**excl)
+        for k, v in excl.items():
+            ml = ml.exclude(**{k: v})
     if ordr:
         try:
             ml = ml.order_by(ordr)
