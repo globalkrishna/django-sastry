@@ -1,6 +1,6 @@
 """Sastry - Lightweight Dynamic CRUD, Native Multi-Tenant Architecture & Interactive Visual ER Diagram for Django."""
 
-__version__ = "2.1.0"
+__version__ = "2.1.3"
 default_app_config = "sastry.apps.SastryConfig"
 
 from sastry.api import (

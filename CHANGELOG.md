@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.3] - 2026-12-06
+
+### Security & Access Control
+- **ER Diagram Superuser-Only Restriction**:
+  - Restricted `er_view` and `er_schema_api` in `sastry/dbadmin.py` to `request.user.is_superuser`, returning `403 Forbidden` with a clear message (`"The ER Diagram is only available for backend developers (superusers only)."`).
+  - Hidden all ER Diagram buttons and navigation links in `saz3Nav.html` and `saz3.html` for non-superuser logins.
+
+---
+
 ## [2.1.2] - 2026-11-27
 
 ### Independent Multi-Field Exclusion Filtering

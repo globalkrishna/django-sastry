@@ -211,7 +211,9 @@
         <ul class="dropdown-menu dropdown-menu-md-end mt-2 shadow-sm" aria-labelledby="dropdownUser1">
           <li><h6 class="dropdown-header text-uppercase small">Sastry Tools</h6></li>
           <li><a class="dropdown-item" href="/sastry/"><i class="bi bi-table me-2 text-primary"></i>Data Grid</a></li>
+          {% if request.user.is_superuser %}
           <li><a class="dropdown-item" href="/sastry/er/"><i class="bi bi-diagram-3-fill me-2 text-warning"></i>ER Diagram</a></li>
+          {% endif %}
           <li><hr class="dropdown-divider"></li>
           <li><a class="dropdown-item" href="/admin/"><i class="bi bi-shield-lock me-2 text-secondary"></i>Django Admin</a></li>
           <li><hr class="dropdown-divider"></li>

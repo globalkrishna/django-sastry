@@ -95,6 +95,23 @@ class SastryApiTests(TestCase):
         response = er_schema_api(request, "nonexistent", "FakeModel")
         self.assertEqual(response.status_code, 404)
 
+    def test_er_restricted_for_non_superuser(self):
+        from sastry.dbadmin import er_view
+        User = get_user_model()
+        staff_user = User(username="store_staff", is_staff=True, is_superuser=False)
+
+        req_view = self.factory.get("/sastry/er/")
+        req_view.user = staff_user
+        resp_view = er_view(req_view)
+        self.assertEqual(resp_view.status_code, 403)
+        self.assertIn(b"backend developers", resp_view.content)
+
+        req_api = self.factory.get("/sastry/er/api/contenttypes/ContentType/")
+        req_api.user = staff_user
+        resp_api = er_schema_api(req_api, "contenttypes", "ContentType")
+        self.assertEqual(resp_api.status_code, 403)
+        self.assertIn(b"backend developers", resp_api.content)
+
 
 class SastryTenantTests(SimpleTestCase):
     """Test Multi-Tenant Engine isolation, access control, and query scoping."""

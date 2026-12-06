@@ -173,9 +173,11 @@ from sastry.tenant import tenant_manager
 
 @login_required
 def er_view(request):
-    """Render the full-featured interactive Entity Relations (ER) diagram."""
-    if not tenant_manager.is_authorized(request):
-        return HttpResponseForbidden("Access restricted to administrators.")
+    """Render the full-featured interactive Entity Relations (ER) diagram (superusers only)."""
+    if not getattr(request.user, "is_superuser", False):
+        return HttpResponseForbidden(
+            "The ER Diagram is only available for backend developers (superusers only)."
+        )
     mdd = tenant_manager.get_allowed_models_dict(request)
     default_app = request.GET.get("app", list(mdd.keys())[0] if mdd else "")
     default_model = request.GET.get(
@@ -198,9 +200,11 @@ def er_view(request):
 
 @login_required
 def er_schema_api(request, app_label, model_name):
-    """JSON API returning entity relations data for diagram visualization."""
-    if not tenant_manager.is_authorized(request):
-        return HttpResponseForbidden("Access restricted to administrators.")
+    """JSON API returning entity relations data for diagram visualization (superusers only)."""
+    if not getattr(request.user, "is_superuser", False):
+        return HttpResponseForbidden(
+            "The ER Diagram is only available for backend developers (superusers only)."
+        )
     if not tenant_manager.is_model_allowed(request, app_label, model_name):
         return HttpResponseForbidden(f"Access to schema for '{app_label}.{model_name}' is restricted.")
     try:
