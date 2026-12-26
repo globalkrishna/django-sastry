@@ -1,11 +1,17 @@
 # Django Sastry (django-sastry)
 
 [![CI](https://github.com/globalkrishna/django-sastry/actions/workflows/ci.yml/badge.svg)](https://github.com/globalkrishna/django-sastry/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/django-sastry.svg)](https://pypi.org/project/django-sastry/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/django-sastry.svg)](https://pypi.org/project/django-sastry/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python Versions](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://www.python.org/)
 [![Django Versions](https://img.shields.io/badge/django-4.2%20%7C%205.0%20%7C%205.1-green)](https://www.djangoproject.com/)
 
-A lightweight, zero-configuration dynamic CRUD administration interface and interactive visual **Entity Relations (ER) Diagram** engine for Django.
+A lightweight, zero-configuration dynamic CRUD administration interface, native multi-tenant SaaS engine, and interactive visual **Entity Relations (ER) Diagram** for Django.
+
+```bash
+pip install django-sastry
+```
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/globalkrishna/django-sastry/main/docs/images/er_diagram_preview.png" alt="Django Sastry Interactive ER Diagram" width="900" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />

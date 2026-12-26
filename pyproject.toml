@@ -27,7 +27,7 @@ classifiers = [
     "Topic :: Database",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-keywords = ["django", "admin", "crud", "entity-relationship", "er-diagram", "schema", "database", "orm"]
+keywords = ["django", "django-admin", "admin", "crud", "entity-relationship", "er-diagram", "schema", "schema-visualization", "multi-tenant", "saas", "erp", "database", "orm"]
 requires-python = ">=3.10"
 dependencies = [
     "Django>=4.2",
@@ -36,6 +36,8 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/globalkrishna/django-sastry"
 Repository = "https://github.com/globalkrishna/django-sastry.git"
+Issues = "https://github.com/globalkrishna/django-sastry/issues"
+Changelog = "https://github.com/globalkrishna/django-sastry/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["."]
