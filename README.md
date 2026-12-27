@@ -14,7 +14,7 @@ pip install django-sastry
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/globalkrishna/django-sastry/main/docs/images/er_diagram_preview.png" alt="Django Sastry Interactive ER Diagram" width="900" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
+  <img src="https://raw.githubusercontent.com/globalkrishna/django-sastry/main/docs/images/er_diagram_demo.gif" alt="Django Sastry Interactive ER Diagram Demo" width="900" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
 </p>
 
 ---
