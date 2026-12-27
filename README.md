@@ -34,7 +34,7 @@ pip install django-sastry
    - Safe foreign key resolution with query limits preventing unbounded database loads.
 
 3. **Modular ERP Application Foundation**:
-   - Extensible base template hierarchy (`saz3.html` -> `saz3Nav.html` -> `s_home.html`) powering enterprise suites (such as `erp.saas3.in`).
+   - Extensible base template hierarchy (`saz3.html` -> `saz3Nav.html` -> `s_home.html`) powering enterprise suites such as [SaaS3 ERP](https://www.saas3.in).
    - Easily inject custom modules into the navigation bar (Orders, Customer, Inventory, BOM, Sales, Billing).
    - Reusable `getData` / `mdlData` backend pipelines and subclassable frontend controllers (`class CustomerController extends db_crud`) with custom action triggers (like `#ShowExtraDetail` for Orders).
 
@@ -345,6 +345,14 @@ In multi-tenant SaaS environments (retail POS, franchise ERPs, multi-entity acco
 Access to `/sastry/` and `/sastry/er/` is evaluated dynamically based on your configuration:
 - **Single-Tenant Mode (Default)**: Access is strictly restricted to `request.user.is_superuser` or `request.user.is_admin`.
 - **Multi-Tenant Mode**: Authenticated tenant staff operating within an active tenant context (`request.store` / `request.tenant`) are granted scoped access to whitelisted models, while superusers retain global visibility across all stores.
+
+---
+
+## Used in Production
+
+`django-sastry` powers real-world production systems built on the **SaaS3** platform:
+- **[SaaS3 ERP (`www.saas3.in`)](https://www.saas3.in)** — Full-stack manufacturing, inventory, accounting, and retail ERP platform managing hundreds of thousands of SKUs and multi-warehouse operations.
+- **[SaaS3 App (`app.saas3.in`)](https://app.saas3.in)** — Multi-tenant business operations portal built on `django-sastry`'s row-level tenant isolation and 90/10 extension pattern.
 
 ---
 
